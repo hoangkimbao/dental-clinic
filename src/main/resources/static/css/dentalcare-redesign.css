@@ -1173,11 +1173,12 @@ footer .border-t {
     }
 }
 
-
 /* === PANTEST_UI_HARDENING_2027 === */
 html,
 body {
   overflow-x: clip !important;
+  background-color: #F8FAF9 !important;
+  color: #0F172A !important;
 }
 
 a:focus-visible,
@@ -1189,44 +1190,110 @@ textarea:focus-visible {
   outline-offset: 2px !important;
 }
 
-/* 1. Prevent top utility bar SVGs from blowing up to 278px */
-header svg,
-.top-bar svg,
-.topbar svg {
-  max-width: 20px;
-  max-height: 20px;
-  flex-shrink: 0;
+/* 1. Khóa kích thước SVG trên thanh topbar (body > div.bg-slate-950) & header — diệt triệt để lỗi bung 278px */
+body > div.bg-slate-950 svg,
+header svg {
+  width: 16px !important;
+  height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  flex-shrink: 0 !important;
 }
 
-/* 2. Clean header spacing on desktop & mobile */
+/* 2. Dãn thoáng Header, chống đè chữ */
 header nav a {
-  white-space: nowrap;
+  white-space: nowrap !important;
+  font-size: 0.875rem !important;
 }
 
-/* 3. Fix contrast bugs: Footer headings (dark-on-dark -> crisp light) */
-footer h3,
-footer h4,
-footer .footer-title {
-  color: #F0FDF4 !important;
+/* 3. Khóa kích thước icon minh họa trong Bảng giá (chống bung 246px) */
+#public-landing-page #pricing .dental-icon-svg,
+#public-landing-page #pricing .dental-icon-svg svg {
+  width: 44px !important;
+  height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  flex-shrink: 0 !important;
 }
 
-/* 4. Fix contrast bugs: Testimonial reviewer names (white-on-white -> charcoal) */
-#reviews h4,
-#reviews .reviewer-name,
-#testimonials h4,
-[id*="review"] h4 {
-  color: #0F172A !important;
+/* 4. Sửa nút "Gửi yêu cầu với bác sĩ này" bị bóp vào cột 52px */
+#public-landing-page .doctor-directory-action {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  justify-content: center !important;
+  margin-top: 0.75rem !important;
 }
 
-/* 5. Fix contrast bugs: Forum primary button (white-on-white -> emerald) */
-button[onclick*="openForum"],
-button[onclick*="Forum"] {
-  background-color: #047857 !important;
+/* 5. Sửa icon QR đè lên chữ placeholder trong ô tra cứu bảo hành */
+#public-landing-page #warranty-search-input {
+  padding-left: 3rem !important;
+}
+
+/* 6. TƯƠNG PHẢN TUYỆT ĐỐI (độ ưu tiên cao hơn #public-landing-page section:not(#home) p) */
+#public-landing-page footer h2,
+#public-landing-page footer h3,
+#public-landing-page footer h4,
+#public-landing-page #doctors h1,
+#public-landing-page #doctors h2,
+#public-landing-page #doctors h3,
+#public-landing-page #doctors h4,
+#public-landing-page #testimonials h1,
+#public-landing-page #testimonials h2,
+#public-landing-page #testimonials h3,
+#public-landing-page #testimonials h4,
+#public-landing-page #warranty-section h1,
+#public-landing-page #warranty-section h2,
+#public-landing-page #warranty-section h3,
+#public-landing-page #warranty-section h4,
+#public-landing-page #booking-section h1,
+#public-landing-page #booking-section h2,
+#public-landing-page #booking-section h3,
+#public-landing-page #booking-section h4,
+#public-landing-page #branches-section h1,
+#public-landing-page #branches-section h2,
+#public-landing-page #branches-section h3,
+#public-landing-page #branches-section h4,
+#public-landing-page #pricing .from-slate-900 h3,
+#public-landing-page #pricing .from-slate-900 h4 {
+  color: #FFFFFF !important;
+}
+
+#public-landing-page section:not(#home)#doctors p,
+#public-landing-page section:not(#home)#testimonials p,
+#public-landing-page section:not(#home)#warranty-section p,
+#public-landing-page section:not(#home)#booking-section p,
+#public-landing-page section:not(#home)#branches-section p,
+#public-landing-page #booking-section label,
+#public-landing-page #warranty-section .text-slate-400,
+#public-landing-page #pricing .from-slate-900 p,
+#public-landing-page #pricing .from-slate-900 li,
+#public-landing-page footer p,
+#public-landing-page footer a,
+#public-landing-page footer li {
+  color: #E2E8F0 !important;
+}
+
+/* Nút "Tra Cứu Ngay" trong bảo hành & nút Diễn đàn */
+#public-landing-page #warranty-section button[onclick*="searchWarranty"],
+#public-landing-page button[onclick*="Forum"] {
+  background: #047857 !important;
   color: #FFFFFF !important;
   border-color: #047857 !important;
 }
 
-/* 6. Keep shop product images clean even when missing */
-img {
-  object-fit: cover;
+/* Thẻ nền tối trong Đánh giá (review-card bg-slate-800/90) */
+#public-landing-page #testimonials .review-card,
+#public-landing-page #testimonials .bg-slate-800\/90 {
+  background-color: #132C27 !important;
+  color: #F8FAFC !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+#public-landing-page #testimonials .review-card * {
+  color: #F1F5F9 !important;
+}
+
+/* 7. Tạo khoảng thở rộng rãi cho các section */
+#public-landing-page section:not(#home) {
+  padding-top: 4.5rem !important;
+  padding-bottom: 4.5rem !important;
 }
