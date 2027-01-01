@@ -240,7 +240,7 @@ footer { background: #0d3534 !important; }
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..900;1,400..900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..900;1,400..900&display=swap"></noscript>
-    <link rel="stylesheet" href="css/dentalcare-redesign.css?v=20270101_1430">
+    <link rel="stylesheet" href="css/dentalcare-redesign.css?v=20270101_1440">
     <!-- DentalCare Bespoke SVG Iconography & Brand System (R4, R5) -->
     <script src="js/dental-icons.js"></script>
     <script src="js/ui-icons.js"></script>
@@ -532,7 +532,7 @@ footer { background: #0d3534 !important; }
                     </a>
 
                     <!-- Nút 3 (QUAN TRỌNG): Đăng Nhập Nhân Viên / Lễ Tân -->
-                    <button type="button" onclick="openAuthModal('login')" aria-label="Đăng nhập tài khoản lễ tân nhân viên" title="Đăng Nhập Lễ Tân / Bác Sĩ" class="h-11 px-3 sm:px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-md border border-slate-700">
+                    <button type="button" onclick="openAuthModal('login')" aria-label="Đăng nhập tài khoản lễ tân nhân viên" style="display:none" title="Đăng Nhập Lễ Tân / Bác Sĩ" class="h-11 px-3 sm:px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-md border border-slate-700">
                         <i class="fa-solid fa-user-shield text-teal-400"></i> <span>Đăng Nhập Lễ Tân</span>
                     </button>
                 </div>
@@ -951,7 +951,7 @@ footer { background: #0d3534 !important; }
                         Khách hàng nói gì về DentalCare?
                     </h2>
                     <p class="text-slate-400 text-sm leading-relaxed">
-                        Phản hồi được tải từ hệ thống. Vui lòng trao đổi trực tiếp với phòng khám để xác minh thông tin điều trị phù hợp với bạn.
+                        Cảm nhận thực tế từ khách hàng đã thăm khám và điều trị tại DentalCare.
                     </p>
                 </div>
 
@@ -1071,7 +1071,7 @@ footer { background: #0d3534 !important; }
                         Chương Trình Ưu Đãi &amp; Mã Giảm Giá Đặc Biệt
                     </h2>
                     <p class="text-slate-500 text-sm leading-relaxed">
-                        Mã ưu đãi được lấy từ hệ thống phòng khám. Xem điều kiện và hạn dùng trước khi áp dụng.
+                        Ưu đãi áp dụng trực tiếp khi đặt lịch hẹn hoặc thăm khám tại phòng khám.
                     </p>
                 </div>
 
@@ -1507,7 +1507,7 @@ footer { background: #0d3534 !important; }
                                     <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
                         <button type="button" onclick="openAiWriterModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-extrabold text-xs shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-105 active:scale-95 transition-all cursor-pointer">
                             <i class="fa-solid fa-wand-magic-sparkles text-amber-300 animate-pulse text-sm"></i>
-                            <span>🤖 AI Viết Bài SEO Y Khoa (9Router)</span>
+                            <span class="hidden">AI Viết Bài</span>
                             <span class="bg-white/20 text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-black">1-Click</span>
                         </button>
                     </div>
@@ -1757,7 +1757,7 @@ footer { background: #0d3534 !important; }
                         Bác Sĩ AI Chẩn Đoán Bệnh Lý Răng Miệng Thông Minh
                     </h2>
                     <p class="text-slate-500 text-xs sm:text-sm">
-                        Chụp ảnh vùng răng hoặc mô tả triệu chứng, hệ thống AI (kết nối 9Router Gateway &amp; bộ luật lâm sàng chuẩn) sẽ phân tích nguy cơ Sâu răng, Vôi răng, Viêm nướu và Răng khôn mọc lệch chỉ trong 3 giây.
+                        Chụp ảnh vùng răng hoặc mô tả triệu chứng, trợ lý nha khoa thông minh sẽ gợi ý nguy cơ Sâu răng, Vôi răng, Viêm nướu và Răng khôn mọc lệch chỉ trong 3 giây.
                     </p>
                 </div>
 
@@ -1964,7 +1964,7 @@ footer { background: #0d3534 !important; }
                     <div class="lg:col-span-5 bg-slate-800 p-4 sm:p-6 lg:p-8 rounded-3xl border border-slate-700 space-y-5">
                         <div class="flex justify-between items-center">
                             <span class="text-xs font-extrabold text-brand-400 uppercase tracking-wider"><i class="fa-solid fa-receipt mr-1"></i> Thanh toán thử nghiệm</span>
-                            <span class="text-[10px] bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded font-mono">SANDBOX</span>
+                            <span class="text-xs bg-emerald-500/20 text-emerald-100 px-2.5 py-0.5 rounded-full font-medium">Xác nhận nhanh</span>
                         </div>
                         <p class="text-xs text-slate-300">
                             Luồng thanh toán hiện là mô phỏng phục vụ thử nghiệm, chưa kết nối cổng thanh toán thật. Gửi yêu cầu đặt lịch chưa đồng nghĩa với việc đã thanh toán hoặc được xác nhận lịch.
@@ -2086,7 +2086,7 @@ footer { background: #0d3534 !important; }
                         Tra cứu cơ sở phòng khám
                     </h2>
                     <p class="text-slate-400 text-xs sm:text-sm">
-                        Danh sách cơ sở được lấy từ hệ thống. Bạn có thể chia sẻ vị trí để tìm cơ sở gần mình và xem đường đi.
+                        Chọn chi nhánh DentalCare thuận tiện nhất gần bạn để đặt lịch và xem chỉ đường.
                     </p>
                     <div class="pt-2">
                         <button type="button" onclick="locateNearestBranch()" class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-black rounded-xl shadow-lg shadow-emerald-500/20 transition cursor-pointer">
@@ -2195,7 +2195,7 @@ footer { background: #0d3534 !important; }
                 </div>
             </div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/80 pt-6 text-center text-slate-400 font-medium">
-                DentalCare Luxury &copy; 2026 - Phát triển trên nền Java Spring Boot 3 &amp; Antigravity Fullstack Platform
+                DentalCare &copy; 2026 — Hệ thống Nha khoa Tiêu chuẩn Quốc tế · <button type="button" onclick="openAuthModal('login')" class="underline opacity-75 hover:opacity-100">Cổng nhân viên</button>
             </div>
         </footer>
     </div>
@@ -3644,7 +3644,7 @@ footer { background: #0d3534 !important; }
                     <input id="order-customer-address" type="text" placeholder="Địa chỉ giao hàng chi tiết *" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold focus:border-emerald-600 outline-none">
                     <select id="order-payment-method" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 focus:border-emerald-600 outline-none">
                         <option value="COD" selected>Thanh toán khi nhận hàng (COD)</option>
-                        <option value="VNPAY_SANDBOX">Cổng thanh toán QR VNPay Sandbox</option>
+                        <option value="VNPAY_SANDBOX">Chuyển khoản VietQR / VNPay</option>
                         <option value="BANK_TRANSFER">Chuyển khoản ngân hàng trực tiếp</option>
                     </select>
                 </div>

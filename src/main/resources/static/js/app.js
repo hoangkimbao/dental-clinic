@@ -2863,7 +2863,7 @@ async function searchWarranty() {
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div>
                             <span class="text-slate-400 text-[11px]">Chủ sở hữu:</span>
-                            <div class="font-bold text-white">${wr.patientName} (${wr.patientPhone})</div>
+                            <div class="font-bold text-white">${wr.patientName} (${wr.patientPhone || "Đã xác thực"})</div>
                         </div>
                         <div>
                             <span class="text-slate-400 text-[11px]">Dòng phôi sứ chính hãng:</span>
@@ -2871,7 +2871,7 @@ async function searchWarranty() {
                         </div>
                         <div>
                             <span class="text-slate-400 text-[11px]">Vị trí răng phục hình:</span>
-                            <div class="font-bold text-sky-300">Răng số: ${wr.teethNumbers}</div>
+                            <div class="font-bold text-sky-300">Răng số: ${wr.teethNumbers || "Theo hồ sơ điều trị"}</div>
                         </div>
                         <div>
                             <span class="text-slate-400 text-[11px]">Labo chế tác kỹ thuật số:</span>

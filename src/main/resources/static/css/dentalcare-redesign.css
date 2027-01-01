@@ -1172,3 +1172,61 @@ footer .border-t {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* === PANTEST_UI_HARDENING_2027 === */
+html,
+body {
+  overflow-x: clip !important;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #059669 !important;
+  outline-offset: 2px !important;
+}
+
+/* 1. Prevent top utility bar SVGs from blowing up to 278px */
+header svg,
+.top-bar svg,
+.topbar svg {
+  max-width: 20px;
+  max-height: 20px;
+  flex-shrink: 0;
+}
+
+/* 2. Clean header spacing on desktop & mobile */
+header nav a {
+  white-space: nowrap;
+}
+
+/* 3. Fix contrast bugs: Footer headings (dark-on-dark -> crisp light) */
+footer h3,
+footer h4,
+footer .footer-title {
+  color: #F0FDF4 !important;
+}
+
+/* 4. Fix contrast bugs: Testimonial reviewer names (white-on-white -> charcoal) */
+#reviews h4,
+#reviews .reviewer-name,
+#testimonials h4,
+[id*="review"] h4 {
+  color: #0F172A !important;
+}
+
+/* 5. Fix contrast bugs: Forum primary button (white-on-white -> emerald) */
+button[onclick*="openForum"],
+button[onclick*="Forum"] {
+  background-color: #047857 !important;
+  color: #FFFFFF !important;
+  border-color: #047857 !important;
+}
+
+/* 6. Keep shop product images clean even when missing */
+img {
+  object-fit: cover;
+}

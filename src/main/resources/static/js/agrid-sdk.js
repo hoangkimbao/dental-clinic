@@ -37,7 +37,7 @@
             bearerJwt: /(Bearer\s+)ey[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-+]+/gi,
             standaloneJwt: /\beyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-+]{10,}\b/g,
             bearerGeneric: /(Bearer\s+)(?!\[REDACTED)[^\s"',;}{]+/gi,
-            passwords: /(password|passwd|pwd|secret|api_key|token)\s*[:=]\s*["']?(?!\\[REDACTED)[^"',\s}]+/gi,
+            passwords: /(password|passwd|pwd|secret|api_key|token)\s*[:=]\s*["']?(?!\[REDACTED)[^"',\s}]+/gi,
             creditCards: /\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|(?:2131|1800|35\d{3})\d{11}|\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{4})\b/g,
             cccd: /(?<!\d)0\d{11}(?!\d)/g,
             cmnd: /\b(CMND|CCCD|citizenId|idCard)\b\s*[:=]?\s*["']?\d{9}(?!\d)/gi,
