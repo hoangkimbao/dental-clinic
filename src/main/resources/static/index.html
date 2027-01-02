@@ -3817,5 +3817,137 @@ footer { background: #0d3534 !important; }
             }
         }
     </script>
+<!-- === DC_MULTI_PAGE_ROUTER_2027 === -->
+<style>
+  .dc-page-hidden { display: none !important; }
+  #dc-pager-bar {
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 1.25rem 1rem;
+  }
+  #dc-pager-bar .dc-pager-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  #dc-pager-bar button {
+    padding: 0.55rem 1.05rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #1E293B;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+  #dc-pager-bar button:hover {
+    background: #ECFDF5;
+    border-color: #10B981;
+    color: #047857;
+  }
+  #dc-pager-bar button.dc-pager-active {
+    background: #047857;
+    border-color: #047857;
+    color: #FFFFFF;
+  }
+</style>
+<script>
+(function () {
+  const PAGES = [
+    { key: 'home', label: '1. Trang Chủ', sections: ['home', 'transformations', 'services', 'testimonials'] },
+    { key: 'pricing', label: '2. Dịch Vụ & Bảng Giá', sections: ['dynamic-catalog', 'pricing', 'promotions'] },
+    { key: 'doctors', label: '3. Bác Sĩ & Chi Nhánh', sections: ['doctors', 'branches-section'] },
+    { key: 'booking', label: '4. Đặt Lịch & Bác Sĩ AI', sections: ['booking-section', 'ai-diagnostic-section', 'warranty-section'] },
+    { key: 'shop', label: '5. Cửa Hàng Nha Khoa', sections: ['dental-shop'] },
+    { key: 'handbook', label: '6. Cẩm Nang & FAQ', sections: ['handbook', 'faq', 'community-forum-section'] },
+  ];
+
+  const ALL_SECTIONS = PAGES.flatMap(p => p.sections);
+  const HASH_TO_PAGE = {};
+  PAGES.forEach(p => {
+    HASH_TO_PAGE['#' + p.key] = p.key;
+    p.sections.forEach(secId => { HASH_TO_PAGE['#' + secId] = p.key; });
+  });
+
+  let currentPage = 'home';
+
+  function renderPagerBar() {
+    let bar = document.getElementById('dc-pager-bar');
+    if (!bar) {
+      bar = document.createElement('nav');
+      bar.id = 'dc-pager-bar';
+      bar.setAttribute('aria-label', 'Chuyển trang DentalCare');
+      const footer = document.querySelector('#public-landing-page footer') || document.querySelector('footer');
+      if (footer && footer.parentNode) {
+        footer.parentNode.insertBefore(bar, footer);
+      } else {
+        document.body.appendChild(bar);
+      }
+    }
+    const idx = PAGES.findIndex(p => p.key === currentPage);
+    const prevPage = idx > 0 ? PAGES[idx - 1] : null;
+    const nextPage = idx < PAGES.length - 1 ? PAGES[idx + 1] : null;
+
+    bar.innerHTML = '<div class="dc-pager-inner">'
+      + (prevPage ? `<button type="button" data-go-page="${prevPage.key}">← Trang trước</button>` : '')
+      + PAGES.map(p => `<button type="button" data-go-page="${p.key}" class="${p.key === currentPage ? 'dc-pager-active' : ''}">${p.label}</button>`).join('')
+      + (nextPage ? `<button type="button" data-go-page="${nextPage.key}">Trang sau →</button>` : '')
+      + '</div>';
+
+    bar.querySelectorAll('button[data-go-page]').forEach(btn => {
+      btn.addEventListener('click', () => switchPage(btn.getAttribute('data-go-page'), true));
+    });
+  }
+
+  function switchPage(pageKey, scrollTop) {
+    const target = PAGES.find(p => p.key === pageKey) || PAGES[0];
+    currentPage = target.key;
+    ALL_SECTIONS.forEach(secId => {
+      const el = document.getElementById(secId);
+      if (!el) return;
+      if (target.sections.includes(secId)) {
+        el.classList.remove('dc-page-hidden');
+      } else {
+        el.classList.add('dc-page-hidden');
+      }
+    });
+    renderPagerBar();
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  window.dcSwitchPage = switchPage;
+
+  // Intercept anchor links to sections so clicking Nav / CTA switches page cleanly
+  document.addEventListener('click', function (e) {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    const mappedPage = HASH_TO_PAGE[href];
+    if (mappedPage) {
+      e.preventDefault();
+      switchPage(mappedPage, false);
+      const sec = document.getElementById(href.slice(1));
+      if (sec) {
+        setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const initPage = HASH_TO_PAGE[window.location.hash] || 'home';
+    switchPage(initPage, false);
+  });
+})();
+</script>
 </body>
 </html>
